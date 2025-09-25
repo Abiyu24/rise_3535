@@ -1,0 +1,160 @@
+ <!--template id="custom_invoice_report_deliv" inherit_id="stock.report_delivery_document">
+
+
+            <xpath expr="//t[@t-set='address']" position="replace">
+
+                <strong>Shipped to:</strong>
+                <p>
+                    <span t-if="o.partner_id.name" t-field="o.partner_id.name"/>
+                    <br/>
+                    <span>Tel:</span>
+                    <span t-if="o.partner_id.phone" t-field="o.partner_id.phone"/>
+                    <br/>
+                    <span>Email:</span>
+                    <span t-if="o.partner_id.email" t-field="o.partner_id.email"/>
+                    <br/>
+                    <span>Contact Person:</span>
+                    <span t-if="o.partner_id.contact_person" t-field="o.partner_id.contact_person"/>
+                    <br/>
+                    <span>Street:</span>
+                    <span t-if="o.partner_id.street" t-field="o.partner_id.street"/>
+                    <br/>
+                    <span>City:</span>
+                    <span t-if="o.partner_id.city" t-field="o.partner_id.city"/>
+                    <br/>
+
+                    <div style="position: fixed; top: 0px; right: 30px; width: 350px; font-size:12px;">
+                        <div t-if="o.state" class="col-auto" name="div_sched_date">
+                            <strong>Date:</strong>
+                            <span t-if="o.state == 'done'">
+                                <span t-field="o.date_done"/>
+                            </span>
+                            <span t-if="o.state != 'done'">
+                                <span t-field="o.scheduled_date"/>
+                            </span>
+                        </div>
+                    </div>
+                    <table class="table table-condensed table-sm"
+                           style="position: fixed; top: 50px; right: 30px; width: 350px; font-size:12px;">
+                        <tr>
+                            <td style="width:40%; font-size:12px;">Country of Origin</td>
+                            <td t-esc="o.sale_id.country_orgin.name or ''"/>
+                        </tr>
+                        <tr>
+                            <td style="width:40%">Country of Destination</td>
+                            <td t-esc="o.sale_id.country_destination.name or ''"/>
+                        </tr>
+                        <tr>
+                            <td>HS Code</td>
+                            <td t-esc="o.sale_id.hs_code or ''"/>
+                        </tr>
+                    </table>
+
+                </p>
+            </xpath>
+
+            <xpath expr="//t[@t-set='information_block']" position="replace">
+
+            </xpath>
+
+        </template>
+        <template id="custom_invoice_report_template_customer_bottom_2t" inherit_id="stock.report_delivery_document">
+            <xpath expr="//div[@class='page']" position="after">
+                <div class="row mt-4 " id="customer_details_2t  ">
+
+
+                    <div class="col-auto col-6 mw-100  ">
+                        <t t-foreach="lines" t-as="line">
+
+                            <span t-field="line.name" t-options="{'widget': 'text'}"/>,
+
+                        </t>
+                        <div style="top:30px">
+                            <strong>Shipping info:</strong>
+                            <br/>
+                            <p>
+                                <span>HSCODE:</span>
+                                <span t-if="o.sale_id.hs_code" t-field="o.sale_id.hs_code"/>
+                                <br/>
+
+                                <span>Lc Number:</span>
+                                <span t-if="o.sale_id.lc_number" t-field="o.sale_id.lc_number"/>
+                                <br/>
+                                <span>Tin Number:</span>
+                                <span t-if="o.sale_id.tin_num" t-field="o.sale_id.tin_num"/>
+                                <br/>
+                                <span>Trade Term:</span>
+                                <span t-if="o.sale_id.incoterm" t-field="o.sale_id.incoterm"/>
+                                <br/>
+                                <span>Port of Loading:</span>
+                                <span t-if="o.sale_id.loding_port" t-field="o.sale_id.loding_port"/>
+                                <br/>
+                                <span>Port of Discharge:</span>
+                                <span t-if="o.sale_id.port_discharge" t-field="o.sale_id.port_discharge"/>
+                                <br/>
+                                <span>Place of Delivery:</span>
+                                <span t-if="o.sale_id.place_delivery" t-field="o.sale_id.place_delivery"/>
+                                <br/>
+                                <span>Payment Term:</span>
+                                <span t-if="o.sale_id.payment_term_id" t-field="o.sale_id.payment_term_id"/>
+                                <br/>
+                                <span>Origin of Goods:</span>
+                                <span t-esc="o.sale_id.country_orgin.name or ''"/>
+
+
+
+                            </p>
+                        </div>
+
+
+                    </div>
+                </div>
+            </xpath>
+
+        </template>
+
+        <record id="action_report_delivery_document" model="ir.actions.report">
+            <field name="name">Custom Delivery Slip</field>
+            <field name="model">stock.picking</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">Rise_purchase.custom_invoice_report_deliv</field>
+            <field name="report_file">Rise_purchase.custom_invoice_report_deliv"</field>
+            <field name="print_report_name">'%s' % object.name</field>
+            <field name="binding_model_id" ref="stock.model_stock_picking"/>
+            <field name="binding_type">report</field>
+        </record-->
+
+
+ <!--div style="top:50px">
+                            <p>
+                                <span>Mr.Lucas Dechasa Biru</span>
+                                <br/>
+
+                                <span>General Manager</span>
+                                <br/>
+                                <span>RISE Global GMBH</span>
+                                <br/>
+                                <span>Subbelrather Strasse 15a</span>
+                                <br/>
+                                <span>50823 Koln</span>
+                                <br/>
+
+
+                            </p>
+                        </div-->
+
+                        <!--div style="position: fixed; top: 60px; right: 30px; width: 350px; font-size:12px;">
+                            <p>
+                                <span>Mr.Lucas Dechasa Biru</span>
+                                <br/>
+
+                                <span>General Manager</span>
+                                <br/>
+                                <span>RISE Global GMBH</span>
+                                <br/>
+                                <span>Subbelrather Strasse 15a</span>
+                                <br/>
+                                <span>50823 Koln</span>
+                                <br/>
+                            </p>
+                        </div-->
